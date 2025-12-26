@@ -1,0 +1,2 @@
+export interface ReferenceImage { id: string; url: string; mimeType: string; name: string; }
+export interface GenerationTask { id: string; prompt: string; status: 'pending' | 'processing' | 'completed' | 'failed'; resultUrl?: string; error?: string; timestamp: number; }

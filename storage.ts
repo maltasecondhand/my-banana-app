@@ -1,0 +1,5 @@
+export const initDB = () => new Promise((res, rej) => { const req = indexedDB.open('BananaDB', 1); req.onupgradeneeded = () => { const db = req.result; if(!db.objectStoreNames.contains('tasks')) db.createObjectStore('tasks', {keyPath:'id'}); if(!db.objectStoreNames.contains('references')) db.createObjectStore('references', {keyPath:'id'}); }; req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error); });
+export const saveItem = async (s, i) => { const db: any = await initDB(); const tx = db.transaction(s, 'readwrite'); tx.objectStore(s).put(i); };
+export const deleteItem = async (s, id) => { const db: any = await initDB(); db.transaction(s, 'readwrite').objectStore(s).delete(id); };
+export const getAllItems = async (s) => { const db: any = await initDB(); return new Promise((res) => { db.transaction(s, 'readonly').objectStore(s).getAll().onsuccess = (e) => res(e.target.result); }); };
+export const clearStore = async (s) => { const db: any = await initDB(); db.transaction(s, 'readwrite').objectStore(s).clear(); };

@@ -1,0 +1,1 @@
+// App.tsx source is too large to fully embed, please manually copy this file.

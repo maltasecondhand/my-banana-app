@@ -1,0 +1,6 @@
+{
+  "name": "Banana Batchies",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
